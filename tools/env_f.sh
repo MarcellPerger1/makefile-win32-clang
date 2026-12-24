@@ -13,8 +13,6 @@ for lineno in "${!file_lines[@]}" ; do
   if [[ "$line" == "PATH="* ]] ; then
     file_lines[lineno]="PATH=$(echo "$line" | tail -c +6 | cygpath -u -p -f -)"
   fi
-  #echo "${file_lines[$lineno]}"
 done
-#echo "${cmd_and_args[@]}"
 
 env "${file_lines[@]}" "${cmd_and_args[@]}"
